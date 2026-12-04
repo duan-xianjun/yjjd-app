@@ -80,6 +80,21 @@ input[type=date]{background:var(--card2);border:1px solid var(--line);color:var(
 .ansbox{background:#0e2136;border:1px solid #1d3d60;border-radius:12px;padding:12px;margin-top:10px;
   font-size:14px;line-height:1.8;color:#cfe3ff;white-space:pre-wrap}
 details summary{color:#7dd3fc;font-size:14px;cursor:pointer;padding:4px 0;outline:none}
+
+.lect{font-size:13.5px;line-height:1.85;color:#e2e8f0;word-break:break-word}
+.lect h1{font-size:18px;margin:8px 0 10px;color:#7dd3fc}
+.lect h2{font-size:15.5px;margin:20px 0 8px;color:#7dd3fc;border-left:3px solid #38bdf8;padding-left:8px}
+.lect h3{font-size:14px;margin:14px 0 6px;color:#cbd5e1}
+.lect p{margin:8px 0}
+.lect ul{margin:6px 0 6px 18px;padding:0}
+.lect li{margin:4px 0}
+.lect blockquote{margin:8px 0;padding:8px 10px;border-left:3px solid #475569;background:#111c2e;color:#94a3b8;font-size:12.5px}
+.lect table{width:100%;border-collapse:collapse;margin:8px 0;font-size:12.5px}
+.lect th,.lect td{border:1px solid #334155;padding:6px 8px;vertical-align:top}
+.lect th{background:#1e293b;text-align:left;color:#cbd5e1}
+.lect pre{background:#0f172a;border:1px solid #334155;border-radius:8px;padding:10px;overflow:auto;font-size:11.5px;line-height:1.6}
+.lect code{background:#1e293b;padding:1px 4px;border-radius:4px;font-size:12px}
+.lect hr{border:0;border-top:1px solid #1f2b45;margin:14px 0}
 </style>
 </head>
 <body>
@@ -964,6 +979,88 @@ const BANK = [
  q:"下列关于消防工程验收的说法，正确的有（　）。",
  o:["由建设单位向消防救援机构申请消防验收","特殊建设工程实行消防验收","其他建设工程实行备案抽查","验收前施工单位应自检合格","消防验收由施工单位组织"],a:[0,1,2,3],
  e:"E 错：消防验收由建设单位组织申请，不是施工单位组织。"}
+,
+/* —— 1.1.1 金属材料（讲义配套 16 题） —— */
+{id:"mt01",
+ ch:"技术",tag:"材料",type:"single",
+ q:"\u94f8\u94c1\u4e0e\u94a2\u7684\u5206\u754c\u542b\u78b3\u91cf\u662f\uff08\u3000\uff09\u3002",
+ o:["0.0218%", "0.70%", "2.11%", "4.30%"],a:2,
+ e:"\u94f8\u94c1\u542b\u78b3\u91cf >2.11%\uff0c\u94a2 <2.11%\u30020.0218% \u662f\u78b3\u7d20\u94a2\u4e0b\u9650\uff0c0.70% \u662f\u78b3\u7d20\u7ed3\u6784\u94a2\u4e0a\u9650\u3002"},
+{id:"mt02",
+ ch:"技术",tag:"材料",type:"single",
+ q:"\u65ad\u53e3\u5448\u94f6\u767d\u8272\u3001\u8d28\u5730\u5f88\u786c\u3001\u4e0d\u6613\u5207\u524a\u52a0\u5de5\uff0c\u4e3b\u8981\u7528\u4f5c\u751f\u4ea7\u53ef\u953b\u94f8\u94c1\u6bdb\u576f\u7684\u662f\uff08\u3000\uff09\u3002",
+ o:["灰口铸铁", "白口铸铁", "麻口铸铁", "球墨铸铁"],a:1,
+ e:"\u767d\u53e3\u94f8\u94c1\u65ad\u53e3\u94f6\u767d\u8272\u3001\u786c\u3001\u96be\u5207\u524a\uff0c\u4e3b\u8981\u4f5c\u53ef\u953b\u94f8\u94c1\u6bdb\u576f\u548c\u8010\u78e8\u4ef6\uff1b\u7070\u53e3\u94f8\u94c1\u5e94\u7528\u6700\u5e7f\u3002"},
+{id:"mt03",
+ ch:"技术",tag:"材料",type:"single",
+ q:"\u77f3\u58a8\u5448\u56e2\u7d6e\u72b6\u3001\u5177\u6709\u8f83\u9ad8\u5f3a\u5ea6\u5851\u6027\u548c\u51b2\u51fb\u97e7\u5ea6\uff0c\u7528\u4e8e\u5f39\u7c27\u652f\u67b6\u3001\u4f4e\u538b\u9600\u95e8\u3001\u7ba1\u63a5\u5934\u7684\u94f8\u94c1\u662f\uff08\u3000\uff09\u3002",
+ o:["普通灰铸铁", "可锻铸铁", "球墨铸铁", "蠕墨铸铁"],a:1,
+ e:"\u56e2\u7d6e\u72b6\u77f3\u58a8\uff1d\u53ef\u953b\u94f8\u94c1\uff1b\u201c\u53ef\u953b\u201d\u4e0d\u7b49\u4e8e\u53ef\u953b\u9020\u3002"},
+{id:"mt04",
+ ch:"技术",tag:"材料",type:"single",
+ q:"\u8815\u58a8\u94f8\u94c1\u94f8\u9020\u524d\u52a0\u5165\u8815\u5316\u5242\uff0c\u4e0b\u5217\u4e0d\u5c5e\u4e8e\u5e38\u7528\u8815\u5316\u5242\u7684\u662f\uff08\u3000\uff09\u3002",
+ o:["镁", "钛", "稀土", "硅"],a:3,
+ e:"\u8815\u5316\u5242\u4e3a\u9541\u3001\u949b\u6216\u7a00\u571f\uff1b\u7845\u662f\u94f8\u94c1\u5e38\u5b58\u5143\u7d20\uff0c\u4e0d\u662f\u8815\u5316\u5242\u3002"},
+{id:"mt05",
+ ch:"技术",tag:"材料",type:"single",
+ q:"\u78b3\u7d20\u7ed3\u6784\u94a2\u7684\u542b\u78b3\u91cf\u4e00\u822c\u4e3a\uff08\u3000\uff09\u3002",
+ o:["0.0218%～2.11%", "0.05%～0.70%", "0.20%～1.20%", "0.70%～2.11%"],a:1,
+ e:"\u78b3\u7d20\u7ed3\u6784\u94a2 0.05%\uff5e0.70%\uff1b0.0218%\uff5e2.11% \u662f\u78b3\u7d20\u94a2\u6574\u4f53\u8303\u56f4\u3002"},
+{id:"mt06",
+ ch:"技术",tag:"材料",type:"single",
+ q:"\u4e0b\u5217\u5173\u4e8e\u4e0d\u9508\u94a2\u4e0e\u8010\u9178\u94a2\u7684\u8bf4\u6cd5\uff0c\u6b63\u786e\u7684\u662f\uff08\u3000\uff09\u3002",
+ o:["不锈钢指在强侵蚀介质中耐蚀的钢", "耐酸钢指在空气中耐蚀的钢", "不锈钢指在空气中耐蚀的钢，耐酸钢指在强侵蚀介质中耐蚀的钢", "二者按含铬量划分"],a:2,
+ e:"\u4e0d\u9508\u94a2\uff1d\u7a7a\u6c14\u4e2d\u8010\u8680\uff1b\u8010\u9178\u94a2\uff1d\u5f3a\u4fb5\u8680\u4ecb\u8d28\u4e2d\u8010\u8680\u3002\u6309\u4ecb\u8d28\u5212\u5206\uff0c\u4e0d\u6309\u6210\u5206\u3002"},
+{id:"mt07",
+ ch:"技术",tag:"材料",type:"single",
+ q:"\u4f4e\u5408\u91d1\u9ad8\u5f3a\u5ea6\u7ed3\u6784\u94a2\u7684\u5408\u91d1\u5143\u7d20\u603b\u91cf\u5e94\uff08\u3000\uff09\u3002",
+ o:["<5%", "≤5%", "<10%", "≤10%"],a:0,
+ e:"\u9ad8\u5f3a\u5ea6\u7ed3\u6784\u94a2 <5%\uff1b\u4f4e\u5408\u91d1\u8010\u70ed\u94a2 \u22645%\u3002\u7b26\u53f7\u5dee\u5f02\u662f\u9ad8\u9891\u9677\u9631\u3002"},
+{id:"mt08",
+ ch:"技术",tag:"材料",type:"single",
+ q:"\u4e0b\u5217\u91d1\u5c5e\u4e2d\uff0c\u5c5e\u4e8e\u91cd\u91d1\u5c5e\u7684\u662f\uff08\u3000\uff09\u3002",
+ o:["铝", "镁", "铜", "钾"],a:2,
+ e:"\u91cd\u91d1\u5c5e\u5bc6\u5ea6 >4.5g/cm\u00b3\uff0c\u94dc 8.89 \u5c5e\u91cd\u91d1\u5c5e\uff1b\u94dd\u3001\u9541\u3001\u94be\u5bc6\u5ea6\u5747 <4.5\u3002"},
+{id:"mt09",
+ ch:"技术",tag:"材料",type:"single",
+ q:"\u94dc\u7684\u5bc6\u5ea6\u548c\u7194\u70b9\u5206\u522b\u662f\uff08\u3000\uff09\u3002",
+ o:["8.89 g/cm³，1083℃", "8.96 g/cm³，1083℃", "8.89 g/cm³，660.24℃", "4.54 g/cm³，1083℃"],a:0,
+ e:"\u94dc 8.89g/cm\u00b3\u30011083\u2103\uff1b660.24\u2103 \u662f\u94dd\u7684\u7194\u70b9\uff0c4.54g/cm\u00b3 \u662f\u949b\u7684\u5bc6\u5ea6\u3002"},
+{id:"mt10",
+ ch:"技术",tag:"材料",type:"single",
+ q:"\u7528\u4e8e\u7cbe\u5bc6\u5f39\u7c27\u3001\u7535\u63a5\u89e6\u5143\u4ef6\u4ee5\u53ca\u7164\u77ff\u3001\u6cb9\u5e93\u65e0\u706b\u82b1\u5de5\u5177\u7684\u94dc\u5408\u91d1\u662f\uff08\u3000\uff09\u3002",
+ o:["锡青铜", "铅青铜", "铝青铜", "铍青铜"],a:3,
+ e:"\u94cd\u9752\u94dc\uff1d\u65e0\u706b\u82b1\u5de5\u5177\uff1b\u9521\u9752\u94dc\u5236\u8f74\u627f\u8717\u8f6e\u9f7f\u8f6e\uff1b\u94c5\u9752\u94dc\u662f\u53d1\u52a8\u673a\u548c\u78e8\u5e8a\u8f74\u627f\u6750\u6599\uff1b\u94dd\u9752\u94dc\u94f8\u9020\u9ad8\u8f7d\u8377\u9f7f\u8f6e\u8f74\u5957\u3002"},
+{id:"mt11",
+ ch:"技术",tag:"材料",type:"multi",
+ q:"\u94f8\u94c1\u7684\u4f18\u70b9\u5305\u62ec\uff08\u3000\uff09\u3002",
+ o:["铸造性能优良", "减摩性和耐磨性高", "消振性好", "缺口敏感性低", "塑性和韧性高"],a:[0, 1, 2, 3],
+ e:"\u94f8\u94c1\u201c\u56db\u597d\u4e00\u4f4e\u201d\uff1a\u94f8\u9020\u597d\u3001\u8010\u78e8\u597d\u3001\u6d88\u632f\u597d\u3001\u5207\u524a\u597d\uff0c\u5f3a\u5ea6\u5851\u6027\u97e7\u6027\u4f4e\u3002E \u9519\u3002"},
+{id:"mt12",
+ ch:"技术",tag:"材料",type:"multi",
+ q:"\u4e0b\u5217\u5c5e\u4e8e\u5408\u91d1\u94a2\u7c7b\u522b\u7684\u6709\uff08\u3000\uff09\u3002",
+ o:["高速钢", "轴承钢", "耐热钢", "易切削结构钢", "不锈耐酸钢"],a:[0, 1, 2, 4],
+ e:"\u6613\u5207\u524a\u7ed3\u6784\u94a2\u5c5e\u78b3\u7d20\u94a2\uff0c\u4e0d\u662f\u5408\u91d1\u94a2\u3002"},
+{id:"mt13",
+ ch:"技术",tag:"材料",type:"multi",
+ q:"\u5173\u4e8e\u94dc\u5408\u91d1\u7684\u8bf4\u6cd5\uff0c\u6b63\u786e\u7684\u6709\uff08\u3000\uff09\u3002",
+ o:["黄铜是以锌为主要添加元素的铜合金", "白铜是以镍为主要添加元素的铜合金", "铸造铜合金可以进行锻造、挤压、深冲和拉拔", "变形铜合金可用于铸造", "除黄铜、白铜外的铜合金统称青铜"],a:[0, 1, 3, 4],
+ e:"C \u9519\uff1a\u94f8\u9020\u94dc\u5408\u91d1\u4e0d\u80fd\u953b\u9020\u3001\u6324\u538b\u3001\u6df1\u51b2\u3001\u62c9\u62d4\uff1b\u53d8\u5f62\u94dc\u5408\u91d1\u53ef\u7528\u4e8e\u94f8\u9020\uff08\u5355\u5411\u5173\u7cfb\uff09\u3002"},
+{id:"mt14",
+ ch:"技术",tag:"材料",type:"multi",
+ q:"\u4e0b\u5217\u5c5e\u4e8e\u8f7b\u91d1\u5c5e\u7684\u6709\uff08\u3000\uff09\u3002",
+ o:["铝", "镁", "铜", "钠", "铅"],a:[0, 1, 3],
+ e:"\u8f7b\u91d1\u5c5e\u5bc6\u5ea6 <4.5g/cm\u00b3\uff1a\u94dd\u3001\u9541\u3001\u94be\u3001\u94a0\u3001\u9499\uff1b\u94dc\u3001\u94c5\u4e3a\u91cd\u91d1\u5c5e\u3002"},
+{id:"mt15",
+ ch:"技术",tag:"材料",type:"multi",
+ q:"\u91d1\u5c5e\u5c42\u72b6\u590d\u5408\u6750\u6599\u7684\u7279\u70b9\u5305\u62ec\uff08\u3000\uff09\u3002",
+ o:["耐蚀", "耐高温", "耐磨损", "阻尼减振、电磁屏蔽", "成本高"],a:[0, 1, 2, 3],
+ e:"\u91d1\u5c5e\u5c42\u72b6\u590d\u5408\u6750\u6599\u6210\u672c\u4f4e\uff0cE \u9519\u3002"},
+{id:"mt16",
+ ch:"技术",tag:"材料",type:"multi",
+ q:"\u5173\u4e8e\u949b\u53ca\u949b\u5408\u91d1\uff0c\u8bf4\u6cd5\u6b63\u786e\u7684\u6709\uff08\u3000\uff09\u3002",
+ o:["钛的密度为 4.54 g/cm³", "钛比钢轻 43%", "钛的比强度居金属第一", "钛合金密度约为钢的 60%", "钛合金适用于工作温度高于 500℃ 的场合"],a:[0, 1, 2, 3],
+ e:"E \u9519\uff1a\u949b\u5408\u91d1\u9002\u7528\u4e8e\u5de5\u4f5c\u6e29\u5ea6\u4f4e\u4e8e 350\u2103 \u7684\u573a\u5408\u3002"}
 ];
 
 /* ============ 考点卡片 ============ */
@@ -1441,6 +1538,24 @@ T＝50÷sin30°＝50÷0.5＝100kN；
  qs:["1. 指出背景中验收程序的不妥之处，并说明正确做法。",
      "2. 该工程应实行消防验收还是备案抽查？验收前应完成哪些工作？"],
  as:"1. 不妥之处：①由施工单位自行组织验收错误，应由建设单位组织；②认为系统调试合格即交付使用错误，还应经消防设施检测合格、监理单位验收合格，并由建设单位向消防救援机构申请消防验收，合格后方可交付使用。\n2. 该工程为大型人员密集场所，属特殊建设工程，应实行消防验收（不是备案抽查）。验收前应完成：系统调试合格、施工单位自检合格、监理单位验收合格、消防设施检测合格，并备齐竣工图、设备合格证、隐蔽工程验收记录、调试记录、检测报告等资料。"}
+,
+/* —— 金属材料简答 4 题 —— */
+{ch:"技术",t:"\u91d1\u5c5e\u6750\u6599\u6848\u4f8b\u4e00 \u00b7 \u94f8\u94c1\u9009\u578b",
+ bg:"\u67d0\u673a\u7535\u5b89\u88c5\u5de5\u7a0b\u9700\u9009\u7528\u94f8\u94c1\u4ef6\u3002",
+ qs:["（1）按石墨形态分类，铸铁分为哪几类？", "（2）某零件长期承受冲击和振动，宜选用哪一类铸铁？说明理由。"],
+ as:"\uff081\uff09\u666e\u901a\u7070\u94f8\u94c1\uff08\u7247\u72b6\uff09\u3001\u53ef\u953b\u94f8\u94c1\uff08\u56e2\u7d6e\u72b6\uff09\u3001\u7403\u58a8\u94f8\u94c1\uff08\u7403\u72b6\uff09\u3001\u8815\u58a8\u94f8\u94c1\uff08\u8815\u866b\u72b6\uff09\u3002\uff084\u5206\uff09\n\uff082\uff09\u5b9c\u9009\u53ef\u953b\u94f8\u94c1\u3002\uff081\u5206\uff09\u77f3\u58a8\u5448\u56e2\u7d6e\u72b6\uff0c\u5f3a\u5ea6\u3001\u5851\u6027\u548c\u51b2\u51fb\u97e7\u5ea6\u8f83\u9ad8\uff0c\u9002\u7528\u4e8e\u5f39\u7c27\u652f\u67b6\u3001\u4f4e\u538b\u9600\u95e8\u3001\u7ba1\u63a5\u5934\u7b49\u53d7\u51b2\u51fb\u548c\u632f\u52a8\u7684\u96f6\u4ef6\u3002\uff081\u5206\uff09"},
+{ch:"技术",t:"\u91d1\u5c5e\u6750\u6599\u6848\u4f8b\u4e8c \u00b7 \u94c1\u94dc\u9009\u6750",
+ bg:"\u67d0\u5316\u5de5\u5382\u9700\u4e3a\u6cf5\u3001\u9600\u95e8\u9009\u6750\uff0c\u540c\u65f6\u9700\u4e3a\u7164\u77ff\u4e95\u4e0b\u4f5c\u4e1a\u9009\u914d\u5de5\u5177\u6750\u6599\u3002",
+ qs:["（1）泵密封环、高温轴承可选用哪类陶瓷？", "（2）煤矿井下要求工具不产生火花，应选用哪种铜合金？其还有哪些典型用途？"],
+ as:"\uff081\uff09\u6c2e\u5316\u7845\u9676\u74f7\uff0c\u7528\u4e8e\u77f3\u5316\u6cf5\u5bc6\u5c01\u73af\u3001\u9ad8\u6e29\u8f74\u627f\u3001\u71c3\u6c14\u8f6e\u673a\u53f6\u7247\u7b49\u3002\uff083\u5206\uff09\n\uff082\uff09\u94cd\u9752\u94dc\u3002\uff081\u5206\uff09\u8fd8\u7528\u4e8e\u7cbe\u5bc6\u5f39\u7c27\u3001\u7535\u63a5\u89e6\u5143\u4ef6\u3002\uff082\u5206\uff09"},
+{ch:"技术",t:"\u91d1\u5c5e\u6750\u6599\u6848\u4f8b\u4e09 \u00b7 \u94dc\u5408\u91d1\u52a0\u5de5\u6027\u80fd",
+ bg:"\u67d0\u5de5\u7a0b\u91c7\u8d2d\u4e86\u4e00\u6279\u94dc\u5408\u91d1\u4ef6\uff0c\u4f9b\u8d27\u65b9\u79f0\u201c\u94f8\u9020\u94dc\u5408\u91d1\u4ef6\u53ef\u540e\u7eed\u953b\u9020\u52a0\u5de5\u201d\u3002",
+ qs:["请判断该说法是否正确，并说明铸造铜合金与变形铜合金在加工性能上的区别。"],
+ as:"\u4e0d\u6b63\u786e\u3002\uff082\u5206\uff09\u94f8\u9020\u94dc\u5408\u91d1\u4e0d\u80fd\u8fdb\u884c\u953b\u9020\u3001\u6324\u538b\u3001\u6df1\u51b2\u548c\u62c9\u62d4\uff1b\u800c\u53d8\u5f62\u94dc\u5408\u91d1\u53ef\u7528\u4e8e\u94f8\u9020\u3002\uff084\u5206\uff09\u4e8c\u8005\u662f\u5355\u5411\u5173\u7cfb\u2014\u2014\u53d8\u5f62\u94dc\u5408\u91d1\u53ef\u94f8\uff0c\u94f8\u9020\u94dc\u5408\u91d1\u4e0d\u53ef\u953b\uff0c\u4f9b\u8d27\u65b9\u628a\u65b9\u5411\u5f04\u53cd\u4e86\u3002\uff082\u5206\uff09"},
+{ch:"技术",t:"\u91d1\u5c5e\u6750\u6599\u6848\u4f8b\u56db \u00b7 \u949b\u5408\u91d1\u9009\u6750",
+ bg:"\u67d0\u77f3\u5316\u9879\u76ee\u9700\u9009\u7528\u949b\u5408\u91d1\u5236\u4f5c\u6362\u70ed\u5668\u3001\u53cd\u5e94\u5668\u3002",
+ qs:["（1）钛合金的密度约为钢的多少？其比强度在金属中处于什么水平？", "（2）该钛合金设备适用的工作温度上限是多少？超出后应如何考虑选材？"],
+ as:"\uff081\uff09\u949b\u5408\u91d1\u5bc6\u5ea6\u7ea6 4.51g/cm\u00b3\uff0c\u7ea6\u4e3a\u94a2\u7684 60%\uff1b\u949b\u7684\u6bd4\u5f3a\u5ea6\u5c45\u91d1\u5c5e\u7b2c\u4e00\u3002\uff084\u5206\uff09\n\uff082\uff09\u9002\u7528\u5de5\u4f5c\u6e29\u5ea6\u4f4e\u4e8e 350\u2103\u3002\uff083\u5206\uff09\u8d85\u51fa\u540e\u949b\u5408\u91d1\u5f3a\u5ea6\u4e0e\u6297\u6c27\u5316\u6027\u80fd\u4e0b\u964d\uff0c\u5e94\u6539\u7528\u8010\u70ed\u94a2\u6216\u954d\u57fa\u9ad8\u6e29\u5408\u91d1\uff0c\u5e76\u91cd\u65b0\u8fdb\u884c\u5f3a\u5ea6\u4e0e\u8815\u53d8\u6821\u6838\u3002\uff083\u5206\uff09"}
 ];
 
 /* ============ 教材目录（2026 版结构，第 1~4 章页码据教材目录） ============ */
@@ -1568,14 +1683,14 @@ const NOTES = {
 
 /* ============ 状态与存储 ============ */
 const KEY="yjjd.v1";
-const VER="v10 · 2026-11-28";
+const VER="v12 · 2026-12-04";
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
 let DB=load();
 DB.ans=DB.ans||{}; DB.wrong=DB.wrong||[]; DB.days=DB.days||{};
 DB.exam=DB.exam||"2027-09-18";
 
-const S={tab:"practice",ch:"全部",tag:"全部",mode:"all",qi:0,picked:[],done:false,cidx:0,flip:false};
+const S={tab:"practice",ch:"全部",tag:"全部",mode:"all",qi:0,picked:[],done:false,cidx:0,flip:false,lectSec:"",lectKey:""};
 /* 恢复上次停留的位置（页面被系统回收后重开也能接着做） */
 (function restoreUI(){
   const u=DB.ui||{};
@@ -1758,6 +1873,8 @@ function viewMe(){
   <div class="muted" style="text-align:center;margin-top:18px;font-size:12px">版本 ${VER}<br>题目为备考自编，正式复习请以最新版教材为准</div>`;
 }
 
+const LECT = {"1.1": [{"k": "1.1.1", "t": "金属材料的分类及应用", "h": "<h1>1.1.1 金属材料的分类及应用 —— 讲义</h1>\n<blockquote>依据：一级建造师《机电工程管理与实务》第1篇 第1章 1.1.1</blockquote>\n<blockquote>学习目标：能按\"黑色金属 / 有色金属 / 金属复合材料\"三条线，把材料归位、说出关键性能与典型用途；记住全部数字考点。</blockquote>\n<hr>\n<h2>一、知识地图（先看骨架）</h2>\n<pre><code>\n金属材料\n├─ 黑色金属\n│   ├─ 铸铁（含碳 &gt;2.11%）\n│   │    ├─ 按断口：白口 / 灰口 / 麻口\n│   │    └─ 按石墨形态：普通灰铸铁 / 可锻 / 球墨 / 蠕墨\n│   ├─ 碳素钢（含碳 0.0218%~2.11%）\n│   │    ├─ 碳素结构钢（0.05%~0.70%）：普通 / 优质\n│   │    ├─ 碳素工具钢\n│   │    └─ 易切削结构钢\n│   ├─ 合金钢（七类）\n│   └─ 低合金钢\n│        ├─ 低合金高强度结构钢\n│        └─ 低合金耐热钢\n├─ 有色金属\n│   ├─ 分类：轻 / 重 / 贵 / 稀有\n│   ├─ 铝及铝合金\n│   ├─ 铜及铜合金（黄铜 / 白铜 / 青铜）\n│   ├─ 钛及钛合金\n│   └─ 锌及锌合金\n└─ 金属复合材料\n    ├─ 金属基复合材料\n    ├─ 金属层状复合材料\n    └─ 金属与非金属复合（钢塑管、铝塑管）\n</code></pre>\n<hr>\n<h2>二、黑色金属</h2>\n<h3>2.1 铸铁</h3>\n<p><strong>核心分界线：含碳量 &gt; 2.11% 为铸铁，&lt; 2.11% 为钢。</strong></p>\n<p>铸铁还含较多 Si、Mn 及杂质。性能特点：<strong>强度、塑性、韧性较低</strong>，但<strong>铸造性能优良、减摩耐磨性高、消振性好、切削加工性好、缺口敏感性低</strong>。</p>\n<blockquote>记忆口诀：铸铁\"四好一低\"——铸造好、耐磨好、消振好、切削好，强度塑性韧性低。</blockquote>\n<p><strong>（1）按断口形式分类</strong></p>\n<table><thead><tr><th>类型</th><th>断口特征</th><th>特点与用途</th></tr></thead><tbody><tr><td>白口铸铁</td><td>银白色</td><td>质地很硬、不易切削加工；主要作<strong>可锻铸铁的毛坯</strong>、制作耐磨损零部件</td></tr><tr><td>灰口铸铁</td><td>暗灰色</td><td><strong>应用最广</strong>的铸铁</td></tr><tr><td>麻口铸铁</td><td>黑白相间麻点</td><td>硬脆性大，<strong>工业上应用很少</strong></td></tr></tbody></table>\n<p><strong>（2）按石墨形态分类</strong></p>\n<table><thead><tr><th>类型</th><th>石墨形态</th><th>关键性能</th><th>典型用途</th></tr></thead><tbody><tr><td>普通灰铸铁</td><td><strong>片状</strong></td><td>—</td><td>应用最广</td></tr><tr><td>可锻铸铁</td><td><strong>团絮状</strong></td><td>较高强度、塑性、冲击韧度</td><td>弹簧支架、低压阀门、管接头等<strong>受冲击和振动</strong>的零件</td></tr><tr><td>球墨铸铁</td><td><strong>球状</strong></td><td>机械性能高于灰铸铁和可锻铸铁；生产工艺比可锻铸铁简单；可热处理进一步提高性能</td><td>广泛用于受力件</td></tr><tr><td>蠕墨铸铁</td><td>蠕虫状（铸造前加<strong>蠕化剂：镁、钛或稀土</strong>）</td><td>—</td><td>汽车发动机、排气管、柴油机缸盖、制动零件</td></tr></tbody></table>\n<blockquote>易错点：<strong>\"可锻铸铁\"不是可以锻造的铸铁</strong>，它是石墨呈团絮状、韧性较好的一类；真正\"可锻\"的是钢。</blockquote>\n<h3>2.2 碳素钢</h3>\n<p><strong>碳素钢（碳钢）：碳的质量分数 0.0218% ~ 2.11% 的铁碳合金。</strong></p>\n<p><strong>（1）碳素结构钢</strong>：含碳量一般为 <strong>0.05% ~ 0.70%</strong>，分普通碳素结构钢和优质碳素结构钢两类。优质碳素结构钢的<strong>硫、磷及非金属夹杂物含量较低</strong>。主要用于铁道、桥梁、各类建筑工程，制造承受<strong>静载荷</strong>的各种金属构件及不重要、不需热处理的机械零件和一般焊接件。</p>\n<p><strong>（2）碳素工具钢</strong>：用于制作<strong>刃具、模具、量具</strong>的碳素钢。</p>\n<p><strong>（3）易切削结构钢</strong>：在钢中加入一些使钢变脆的元素，用于螺栓、螺母、销钉、轴、管接头等。</p>\n<h3>2.3 合金钢（七类）</h3>\n<table><thead><tr><th>类别</th><th>要点</th></tr></thead><tbody><tr><td>机械结构合金钢</td><td>含合金结构钢、合金弹簧钢</td></tr><tr><td>高速钢</td><td>又称<strong>锋钢</strong>，含钨、钼、铬、钒、钴；高碳高合金<strong>莱氏体钢</strong>；制车刀、铣刀、麻花钻</td></tr><tr><td>结构合金钢</td><td>含<strong>高锰耐磨钢</strong>等</td></tr><tr><td>轴承钢</td><td>高碳铬轴承钢、渗碳轴承钢、高温轴承钢、中碳轴承钢</td></tr><tr><td>耐热钢</td><td>用于锅炉、汽轮机、动力机械、工业炉</td></tr><tr><td>不锈耐酸钢</td><td><strong>不锈钢</strong>＝空气中耐蚀；<strong>耐酸钢</strong>＝强侵蚀介质中耐蚀</td></tr><tr><td>特殊物理性能钢</td><td>软磁、永磁、无磁等</td></tr></tbody></table>\n<blockquote>高频考点：<strong>不锈钢与耐酸钢的区别</strong>——按\"在什么介质中耐蚀\"划分，不是按成分。</blockquote>\n<h3>2.4 低合金钢</h3>\n<table><thead><tr><th>类型</th><th>成分要求</th><th>性能特点</th></tr></thead><tbody><tr><td>低合金高强度结构钢</td><td>基体含碳 <strong>≤0.20%</strong>，合金元素总量 <strong>&lt;5%</strong></td><td>韧性高于碳素结构钢；焊接性、加工性、耐蚀性好</td></tr><tr><td>低合金耐热钢</td><td>合金元素总量 <strong>≤5%</strong>，含碳 <strong>≤0.20%</strong></td><td>用于高温承压部件</td></tr></tbody></table>\n<blockquote>数字辨析：高强度结构钢是\"<strong>&lt;5%</strong>\"，耐热钢是\"<strong>≤5%</strong>\"，含碳都是\"<strong>≤0.20%</strong>\"。考试常在这两个符号上设陷阱。</blockquote>\n<hr>\n<h2>三、有色金属</h2>\n<h3>3.1 定义与分类</h3>\n<p><strong>有色金属：除铁、锰、铬以外的所有金属。</strong></p>\n<table><thead><tr><th>类别</th><th>判据</th><th>代表元素</th></tr></thead><tbody><tr><td>轻金属</td><td>密度 <strong>&lt; 4.5 g/cm³</strong></td><td>铝、镁、钾、钠、钙</td></tr><tr><td>重金属</td><td>密度 <strong>&gt; 4.5 g/cm³</strong></td><td>铜、镍、铅、锌、锡、锑、汞</td></tr><tr><td>贵金属</td><td>—</td><td>金、银、铂</td></tr><tr><td>稀有金属</td><td>—</td><td>稀有轻金属（锂、铯）；难熔金属（钛、钼、钨）；分散金属（镓、铟、锗）；稀土金属（钪、钇、镧系）；放射性金属（镭、铀、钍）</td></tr></tbody></table>\n<p><strong>有色合金</strong>：以一种有色金属为基体（通常 <strong>&gt;50%</strong>）。与纯金属相比，<strong>强度、硬度高，电阻大，电阻温度系数小</strong>。</p>\n<h3>3.2 铝及铝合金</h3>\n<ul><li><strong>铝</strong>：银白色轻金属，20℃ 密度 <strong>2.698 g/cm³</strong>，熔点 <strong>660.24℃</strong>；化学活泼、塑性好但强度低，<strong>宜冷加工</strong>。</li><li><strong>铝合金</strong>：密度 <strong>2.63 ~ 2.85 g/cm³</strong>，抗拉强度 <strong>110 ~ 650 MPa</strong>；<strong>比强度接近高合金钢，比刚度超过钢</strong>。</li><li><strong>铝镁合金</strong>：含镁约 <strong>3% ~ 10%</strong>。</li></ul>\n<h3>3.3 铜及铜合金</h3>\n<ul><li><strong>铜</strong>：玫瑰红色，氧化后呈紫红色故称<strong>紫铜</strong>；密度 <strong>8.89 g/cm³</strong>，熔点 <strong>1083℃</strong>。</li><li>铜合金分<strong>铸造</strong>与<strong>变形</strong>两类。<strong>变形铜合金可用于铸造；铸造铜合金不能锻造、挤压、深冲、拉拔</strong>（单向，易错）。</li></ul>\n<table><thead><tr><th>品种</th><th>主要添加元素</th><th>典型用途</th></tr></thead><tbody><tr><td>黄铜</td><td><strong>锌</strong>（三元以上称特殊黄铜）</td><td>通用结构、耐蚀件</td></tr><tr><td>白铜</td><td><strong>镍</strong>（锰白铜含锰量不同：锰铜、康铜、考铜）；分结构白铜与电工白铜</td><td>电工、精密电阻</td></tr><tr><td>青铜</td><td><strong>锡</strong>（除黄铜、白铜外均称青铜，冠第一主要添加元素名）</td><td>见下</td></tr></tbody></table>\n<p><strong>青铜细分用途（高频）：</strong></p>\n<ul><li><strong>锡青铜</strong>：制轴承、蜗轮、齿轮</li><li><strong>铅青铜</strong>：现代发动机和磨床<strong>广泛使用的轴承材料</strong></li><li><strong>铝青铜</strong>：铸造高载荷齿轮、轴套</li><li><strong>铍青铜</strong>：精密弹簧、电接触元件；<strong>煤矿、油库的无火花工具</strong></li></ul>\n<blockquote>记忆钩子：铍青铜＝\"不冒火\"，所以进煤矿油库。</blockquote>\n<h3>3.4 钛及钛合金</h3>\n<ul><li><strong>钛</strong>：密度 <strong>4.54 g/cm³</strong>，比钢轻 <strong>43%</strong>；<strong>比强度居金属第一</strong>；耐湿氯气腐蚀；工业纯钛强度接近高强度铝合金。</li><li><strong>钛合金</strong>：密度约 <strong>4.51 g/cm³</strong>，为钢的 <strong>60%</strong>；用于工作温度<strong>低于 350℃</strong> 的石化换热器、反应器、船舶部件、飞机蒙皮。</li></ul>\n<h3>3.5 锌及锌合金</h3>\n<ul><li><strong>锌铜钛合金</strong>：综合机械性能接近或达到铝合金、黄铜、灰铸铁水平。</li><li>镀锌主要采用<strong>热镀锌</strong>。</li></ul>\n<hr>\n<h2>四、金属复合材料</h2>\n<table><thead><tr><th>类型</th><th>分类方式</th><th>特点</th></tr></thead><tbody><tr><td>金属基复合材料</td><td>按用途：结构 / 功能；按增强材料形态：纤维 / 颗粒 / 晶须增强；按基体：铝基、钛基、镍基、镁基、耐热金属基</td><td>高比强度、高比模量、尺寸稳定性好、耐热性好</td></tr><tr><td>金属层状复合材料</td><td>热轧复合、焊接复合；如钛-钢、铝-钢、铜-钢、钛-不锈钢、镍-不锈钢</td><td>耐蚀、耐高温、耐磨损、导热导电好、阻尼减振、电磁屏蔽、成本低</td></tr><tr><td>金属与非金属复合</td><td>钢塑复合管、铝塑复合管</td><td>钢塑管：强度刚度＋耐化学腐蚀，无污染、不滋生细菌、内壁光滑不积垢、水阻小；铝塑管：电屏蔽磁屏蔽、隔热保温、重量轻、寿命长</td></tr></tbody></table>\n<hr>\n<h2>五、数字考点速记表（考前只看这张）</h2>\n<table><thead><tr><th>项目</th><th>数值</th></tr></thead><tbody><tr><td>铸铁含碳量</td><td><strong>&gt; 2.11%</strong></td></tr><tr><td>钢含碳量</td><td><strong>&lt; 2.11%</strong></td></tr><tr><td>碳素钢含碳量</td><td><strong>0.0218% ~ 2.11%</strong></td></tr><tr><td>碳素结构钢含碳量</td><td><strong>0.05% ~ 0.70%</strong></td></tr><tr><td>低合金高强度结构钢</td><td>含碳 <strong>≤0.20%</strong>，合金总量 <strong>&lt;5%</strong></td></tr><tr><td>低合金耐热钢</td><td>含碳 <strong>≤0.20%</strong>，合金总量 <strong>≤5%</strong></td></tr><tr><td>轻金属密度</td><td><strong>&lt; 4.5 g/cm³</strong></td></tr><tr><td>重金属密度</td><td><strong>&gt; 4.5 g/cm³</strong></td></tr><tr><td>有色合金基体占比</td><td>通常 <strong>&gt; 50%</strong></td></tr><tr><td>铝密度（20℃）</td><td><strong>2.698 g/cm³</strong></td></tr><tr><td>铝熔点</td><td><strong>660.24℃</strong></td></tr><tr><td>铝合金密度</td><td><strong>2.63 ~ 2.85 g/cm³</strong></td></tr><tr><td>铝合金抗拉强度</td><td><strong>110 ~ 650 MPa</strong></td></tr><tr><td>铝镁合金含镁</td><td><strong>3% ~ 10%</strong></td></tr><tr><td>铜密度</td><td><strong>8.89 g/cm³</strong></td></tr><tr><td>铜熔点</td><td><strong>1083℃</strong></td></tr><tr><td>钛密度</td><td><strong>4.54 g/cm³</strong>，比钢轻 <strong>43%</strong></td></tr><tr><td>钛合金密度</td><td>约 <strong>4.51 g/cm³</strong>，为钢的 <strong>60%</strong></td></tr><tr><td>钛合金使用温度</td><td><strong>低于 350℃</strong></td></tr></tbody></table>\n<hr>\n<h2>六、易错点清单</h2>\n<p>1. <strong>可锻铸铁 ≠ 可锻造</strong>：它是石墨呈团絮状的铸铁，韧性较好。</p>\n<p>2. <strong>白口铸铁</strong>是\"可锻铸铁的毛坯\"，不是最终耐磨件的主力。</p>\n<p>3. <strong>不锈钢 vs 耐酸钢</strong>：按耐蚀介质划分，不是按含铬量。</p>\n<p>4. <strong>铸造铜合金不能锻造、挤压、深冲、拉拔</strong>；变形铜合金可以铸造。方向别记反。</p>\n<p>5. <strong>铍青铜</strong>用于无火花工具（煤矿、油库），不是锡青铜。</p>\n<p>6. <strong>铅青铜</strong>是发动机和磨床的轴承材料，别和锡青铜（轴承、蜗轮、齿轮）混。</p>\n<p>7. <strong>低合金高强度结构钢 &lt;5%</strong> 与 <strong>低合金耐热钢 ≤5%</strong> 的符号差异。</p>\n<p>8. <strong>钛合金使用温度低于 350℃</strong>，不是\"高于\"。</p>"}]};
+
 /* ============ 教材视图 ============ */
 let OPEN_SEC="";
 function secCount(s){
@@ -1767,7 +1884,11 @@ function secCount(s){
 }
 function secBody(s){
   const notes=NOTES[s.id]||[];
+  const lecs=LECT[s.id]||[];
   let h=`<div style="padding:2px 2px 14px 34px">`;
+  if(lecs.length){
+    h+=`<div style="margin:0 0 10px">`+lecs.map(x=>`<button class="btn ghost" data-act="lect" data-sec="${s.id}" data-k="${x.k}" style="width:auto;font-size:12px;padding:6px 12px;margin:0 8px 6px 0">📖 讲义 ${x.k}</button>`).join("")+`</div>`;
+  }
   if(notes.length){
     h+=`<ul style="margin:0 0 10px;padding-left:16px;line-height:1.9;font-size:12.5px;color:#cbd5e1">`
       + notes.map(x=>`<li>${esc(x)}</li>`).join("") + `</ul>`;
@@ -1809,6 +1930,22 @@ function viewBook(){
   return out;
 }
 
+
+function viewLect(){
+  const arr=LECT[S.lectSec]||[];
+  const item=arr.find(x=>x.k===S.lectKey)||arr[0];
+  if(!item) return `<div class="empty">讲义不存在</div>`;
+  return `
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+    <button class="btn ghost" data-act="backlect" style="flex:none;width:auto;font-size:12px;padding:6px 12px">← 返回目录</button>
+    <span style="color:#64748b;font-size:11px">${item.k}</span>
+  </div>
+  <div class="lect">${item.h}</div>
+  <div style="margin:18px 0 8px">
+    <button class="btn" data-act="goprac" data-ch="技术" data-tag="材料" style="font-size:12px;padding:8px 14px">做这一节练习（${BANK.filter(q=>q.tag==="材料").length} 题）</button>
+  </div>`;
+}
+
 /* ============ 渲染 ============ */
 function render(keepScroll){
   let html="";
@@ -1816,12 +1953,14 @@ function render(keepScroll){
   else if(S.tab==="cards") html=viewCards();
   else if(S.tab==="cases") html=viewCases();
   else if(S.tab==="book") html=viewBook();
+  else if(S.tab==="lect") html=viewLect();
   else if(S.tab==="wrong") html=viewWrong();
   else html=viewMe();
   const keepY=$("#view").scrollTop;
   $("#view").innerHTML=html;
   $("#cd").textContent=countdown();
-  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===S.tab));
+  const activeTab=(S.tab==="lect")?"book":S.tab;
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===activeTab));
   $("#view").scrollTop=keepScroll?keepY:0;
   if(keepScroll){
     const v=$("#view"), y=keepY;
@@ -1844,6 +1983,10 @@ document.addEventListener("click",e=>{
   if(act==="tag"){S.tag=el.dataset.v;S.mode="all";S.qi=0;S.picked=[];S.done=false;render();return}
 
   if(act==="sec"){const id=el.dataset.id;OPEN_SEC=(OPEN_SEC===id?"":id);render(true);return}
+
+  if(act==="lect"){S.lectSec=el.dataset.sec;S.lectKey=el.dataset.k;S.tab="lect";render();return}
+
+  if(act==="backlect"){S.tab="book";render();return}
 
   if(act==="goprac"){S.tab="practice";S.ch=el.dataset.ch;S.tag=el.dataset.tag||"全部";S.mode="all";S.qi=0;S.picked=[];S.done=false;render();return}
 
