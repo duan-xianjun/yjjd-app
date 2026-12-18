@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="车载模式">
+<meta name="theme-color" content="#0b0f14">
+<title>车载模式</title>
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#0b0f14;--card:#161d26;--card2:#1d2733;--line:#26303c;--txt:#f2f5f8;--sub:#8fa0b2;--blue:#2f81f7;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;}
+body{min-height:100vh;padding:calc(env(safe-area-inset-top) + 10px) 16px calc(env(safe-area-inset-bottom) + 14px);}
+header{display:flex;align-items:flex-end;justify-content:space-between;padding:4px 4px 14px;}
+.clock{font-size:46px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;}
+.date{font-size:15px;color:var(--sub);margin-top:6px;}
+.gear{width:46px;height:46px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--txt);font-size:22px;display:flex;align-items:center;justify-content:center;}
+h2{font-size:14px;color:var(--sub);font-weight:600;margin:18px 4px 8px;letter-spacing:1px;}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:96px;padding:12px 8px;border-radius:20px;background:var(--card);border:1px solid var(--line);color:var(--txt);text-decoration:none;font-size:20px;font-weight:600;cursor:pointer;transition:transform .06s;}
+.tile:active{transform:scale(.97);background:var(--card2);}
+.tile .ico{font-size:26px;line-height:1;}
+.tile small{font-size:12px;color:var(--sub);font-weight:400;}
+.tile.primary{background:linear-gradient(160deg,#1f6feb,#0b3d91);border-color:#2f81f7;}
+.tile.primary small{color:#cfe0ff;}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+.chip{padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--sub);font-size:14px;text-decoration:none;}
+.searchbar{display:flex;gap:8px;margin-top:4px;}
+.searchbar input{flex:1;min-width:0;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--txt);font-size:16px;}
+.searchbar input::placeholder{color:#5c6b7c;}
+.searchbar button{padding:0 20px;border-radius:14px;border:0;background:var(--blue);color:#fff;font-size:16px;font-weight:600;}
+.hint{font-size:12px;color:#5f6f80;text-align:center;margin-top:16px;line-height:1.6;}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:20;padding:calc(env(safe-area-inset-top) + 10px) 14px calc(env(safe-area-inset-bottom) + 14px);overflow:auto;}
+.overlay.on{display:block;}
+.panel{max-width:600px;margin:0 auto;background:#121923;border:1px solid var(--line);border-radius:22px;padding:18px;}
+.panel h3{margin:4px 0 14px;font-size:20px;}
+.field{margin-bottom:12px;}
+.field label{display:block;font-size:13px;color:var(--sub);margin-bottom:6px;}
+.field input,.field select{width:100%;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--txt);font-size:16px;-webkit-user-select:text;user-select:text;}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.actions{display:flex;gap:10px;margin-top:8px;}
+.actions button{flex:1;padding:14px;border-radius:14px;border:0;font-size:16px;font-weight:600;}
+.btn-primary{background:var(--blue);color:#fff;}
+.btn-ghost{background:var(--card);color:var(--txt);border:1px solid var(--line);}
+@media (min-width:700px){
+  body{max-width:900px;margin:0 auto;}
+  .grid{grid-template-columns:repeat(3,1fr);}
+  .tile{min-height:110px;}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="clock" id="clock">--:--</div>
+    <div class="date" id="date"></div>
+  </div>
+  <button class="gear" id="gear" aria-label="设置">⚙️</button>
+</header>
+
+<h2>导航</h2>
+<div class="grid">
+  <a class="tile primary" id="navHome" href="#"><span class="ico">🏠</span>回家<small id="homeSub">未设置</small></a>
+  <a class="tile primary" id="navWork" href="#"><span class="ico">🏢</span>去公司<small id="workSub">未设置</small></a>
+  <a class="tile" id="navCharge" href="#"><span class="ico">⚡</span>附近充电桩<small>地图搜索</small></a>
+  <a class="tile" id="navPark" href="#"><span class="ico">🅿️</span>附近停车场<small>地图搜索</small></a>
+</div>
+<div class="searchbar">
+  <input id="searchInput" type="search" placeholder="输入目的地，如：北京南站" enterkeyhint="go">
+  <button id="searchBtn">导航</button>
+</div>
+
+<h2>音乐</h2>
+<div class="grid">
+  <a class="tile" href="https://y.qq.com/" target="_blank" rel="noopener"><span class="ico">🎵</span>QQ音乐</a>
+  <a class="tile" href="https://music.163.com/" target="_blank" rel="noopener"><span class="ico">🎧</span>网易云音乐</a>
+  <a class="tile" href="music://" target="_blank" rel="noopener"><span class="ico">🎼</span>Apple Music</a>
+  <a class="tile" href="https://www.ximalaya.com/" target="_blank" rel="noopener"><span class="ico">🎙️</span>喜马拉雅</a>
+</div>
+
+<h2>电话</h2>
+<div class="grid" id="contacts"></div>
+<div class="chips">
+  <a class="chip" href="tel:110">110</a>
+  <a class="chip" href="tel:120">120</a>
+  <a class="chip" href="tel:122">122</a>
+  <a class="chip" href="tel:12122">高速救援 12122</a>
+</div>
+
+<div class="hint">
+  添加到主屏幕：Safari 底部“分享” → “添加到主屏幕”<br>
+  点右上角 ⚙️ 设置家/公司地址和联系人
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="panel">
+    <h3>设置</h3>
+    <div class="field"><label>家庭地址</label><input id="fHome" type="text" placeholder="如：XX市XX区XX路XX号"></div>
+    <div class="field"><label>公司地址</label><input id="fWork" type="text" placeholder="如：XX市XX区XX大厦"></div>
+    <div class="field"><label>地图偏好</label>
+      <select id="fMap">
+        <option value="apple">Apple 地图</option>
+        <option value="amap">高德地图</option>
+      </select>
+    </div>
+    <div class="field"><label>联系人 1</label>
+      <div class="row"><input id="c1n" type="text" placeholder="姓名"><input id="c1p" type="tel" placeholder="电话"></div>
+    </div>
+    <div class="field"><label>联系人 2</label>
+      <div class="row"><input id="c2n" type="text" placeholder="姓名"><input id="c2p" type="tel" placeholder="电话"></div>
+    </div>
+    <div class="field"><label>联系人 3</label>
+      <div class="row"><input id="c3n" type="text" placeholder="姓名"><input id="c3p" type="tel" placeholder="电话"></div>
+    </div>
+    <div class="actions">
+      <button class="btn-ghost" id="closeBtn">取消</button>
+      <button class="btn-primary" id="saveBtn">保存</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var KEY = "carDashSettingsV1";
+  var S = { home:"", work:"", map:"apple", c1n:"", c1p:"", c2n:"", c2p:"", c3n:"", c3p:"" };
+  try{ Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); }catch(e){}
+
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(s){ return String(s == null ? "" : s); };
+
+  function tick(){
+    var d = new Date();
+    $("clock").textContent = String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
+    var w = ["日","一","二","三","四","五","六"][d.getDay()];
+    $("date").textContent = (d.getMonth()+1) + "月" + d.getDate() + "日 星期" + w;
+  }
+  tick(); setInterval(tick, 1000);
+
+  function mapLink(query){
+    var q = encodeURIComponent(query);
+    if (S.map === "amap") return "https://uri.amap.com/search?keyword=" + q + "&callnative=1&src=carDash";
+    return "https://maps.apple.com/?daddr=" + q + "&dirflg=d";
+  }
+  function searchLink(query){
+    var q = encodeURIComponent(query);
+    if (S.map === "amap") return "https://uri.amap.com/search?keyword=" + q + "&callnative=1&src=carDash";
+    return "https://maps.apple.com/?q=" + q;
+  }
+  function go(url){ window.location.href = url; }
+
+  function openSettings(focusId){
+    $("fHome").value = S.home; $("fWork").value = S.work; $("fMap").value = S.map || "apple";
+    $("c1n").value = S.c1n; $("c1p").value = S.c1p;
+    $("c2n").value = S.c2n; $("c2p").value = S.c2p;
+    $("c3n").value = S.c3n; $("c3p").value = S.c3p;
+    $("overlay").classList.add("on");
+    if (focusId) setTimeout(function(){ $(focusId).focus(); }, 150);
+  }
+
+  $("gear").addEventListener("click", function(){ openSettings(); });
+  $("closeBtn").addEventListener("click", function(){ $("overlay").classList.remove("on"); });
+  $("overlay").addEventListener("click", function(e){ if (e.target === $("overlay")) $("overlay").classList.remove("on"); });
+
+  $("saveBtn").addEventListener("click", function(){
+    S.home = $("fHome").value.trim(); S.work = $("fWork").value.trim(); S.map = $("fMap").value;
+    S.c1n = $("c1n").value.trim(); S.c1p = $("c1p").value.trim();
+    S.c2n = $("c2n").value.trim(); S.c2p = $("c2p").value.trim();
+    S.c3n = $("c3n").value.trim(); S.c3p = $("c3p").value.trim();
+    localStorage.setItem(KEY, JSON.stringify(S));
+    $("overlay").classList.remove("on");
+    render();
+  });
+
+  $("navHome").addEventListener("click", function(e){
+    if (!S.home) { e.preventDefault(); openSettings("fHome"); }
+  });
+  $("navWork").addEventListener("click", function(e){
+    if (!S.work) { e.preventDefault(); openSettings("fWork"); }
+  });
+  $("navCharge").addEventListener("click", function(e){
+    e.preventDefault(); go(searchLink("充电桩"));
+  });
+  $("navPark").addEventListener("click", function(e){
+    e.preventDefault(); go(searchLink("停车场"));
+  });
+  $("searchBtn").addEventListener("click", function(){
+    var q = $("searchInput").value.trim();
+    if (!q) { $("searchInput").focus(); return; }
+    go(mapLink(q));
+  });
+  $("searchInput").addEventListener("keydown", function(e){ if (e.key === "Enter") $("searchBtn").click(); });
+
+  function render(){
+    $("homeSub").textContent = S.home ? "已设置" : "未设置";
+    $("workSub").textContent = S.work ? "已设置" : "未设置";
+    $("navHome").setAttribute("href", S.home ? mapLink(S.home) : "#");
+    $("navWork").setAttribute("href", S.work ? mapLink(S.work) : "#");
+
+    var box = $("contacts"); box.innerHTML = "";
+    var items = [{n:S.c1n,p:S.c1p},{n:S.c2n,p:S.c2p},{n:S.c3n,p:S.c3p}].filter(function(x){ return x.p; });
+    if (!items.length) {
+      var a0 = document.createElement("a");
+      a0.className = "tile"; a0.href = "#";
+      a0.addEventListener("click", function(e){ e.preventDefault(); openSettings("c1n"); });
+      a0.innerHTML = '<span class="ico">👤</span>添加联系人<small>点右上角设置</small>';
+      box.appendChild(a0);
+      return;
+    }
+    items.forEach(function(it){
+      var a = document.createElement("a");
+      a.className = "tile";
+      a.href = "tel:" + encodeURIComponent(it.p.replace(/\s+/g, ""));
+      a.innerHTML = '<span class="ico">📞</span>' + esc(it.n || it.p) + '<small>' + esc(it.p) + '</small>';
+      box.appendChild(a);
+    });
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
